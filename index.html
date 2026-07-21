@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: AT1 Unit 9 Activity 7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        body { 
+            font-family: 'Lora', 'Georgia', serif; 
+            background-color: #EFEBE0; /* Creamy parchment paper look */
+            color: #2b2621; 
+        }
+        h1, h2, h3, h4, .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-victorian-dark { background-color: #2F3E35; color: #F5F1E7; } /* Deep Green */
+        .bg-victorian-red { background-color: #6B3029; color: #F5F1E7; } /* Brick Red */
+        .bg-victorian-gold { background-color: #B89645; color: #1a1a1a; } /* Antique Gold */
+        .border-victorian { border-color: #8C7B65; }
+        
+        .page-section { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .page-section.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-field {
+            width: 100%; border: 1px solid #8C7B65; background-color: #fcfbf9; 
+            padding: 0.5rem; border-radius: 0.25rem; font-family: 'Lora', serif;
+        }
+        .input-field:focus { outline: none; border-color: #2F3E35; box-shadow: 0 0 0 2px rgba(47,62,53,0.2); }
+        .input-field:disabled { background-color: #e0e0e0; color: #555; }
+        
+        .btn-check { background-color: #2F3E35; color: white; padding: 0.5rem 1rem; border-radius: 0.25rem; cursor: pointer; transition: background 0.2s; }
+        .btn-check:hover { background-color: #1f2a24; }
+        .btn-check:disabled { background-color: #888; cursor: not-allowed; }
+        
+        .correct { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46; }
+        .incorrect { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+        
+        .word-chip { display: inline-block; padding: 0.25rem 0.5rem; margin: 0.25rem; background-color: #e5e0d3; border: 1px solid #8C7B65; border-radius: 0.25rem; cursor: pointer; }
+        .word-chip.used { opacity: 0.5; pointer-events: none; text-decoration: line-through; }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex flex-col items-center min-h-screen">
+
+    <div class="max-w-4xl w-full bg-[#FCFBF8] p-6 md:p-10 rounded-lg shadow-2xl border-2 border-victorian border-opacity-30 relative">
+        
+        <!-- Header -->
+        <header class="mb-6 border-b-2 border-victorian pb-4 text-center">
+            <h1 class="text-4xl font-bold title-font text-[#2F3E35]">Mr. Rocha’s English Class</h1>
+            <p class="text-xl italic mt-2 text-[#6B3029]">AT1 Unit 9 Activity 7: The Art of Gardening</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-[#e5e0d3] h-4 rounded-full mb-8 overflow-hidden border border-[#8C7B65]">
+            <div id="progressBar" class="bg-victorian-dark h-full transition-all duration-500 ease-in-out" style="width: 5%"></div>
+        </div>
+
+        <div id="page-0" class="page-section active">
+            <h2 class="text-2xl font-bold mb-4 title-font">Introduction</h2>
+            <p class="mb-6">Welcome to the study of the noble art of gardening. Please enter your details below to commence.</p>
+            
+            <div class="mb-4">
+                <label class="block font-bold mb-1">Scholar's Name:</label>
+                <input type="text" id="studentName" class="input-field" placeholder="Enter your full name">
+            </div>
+            <div class="mb-6">
+                <label class="block font-bold mb-1">Select Date:</label>
+                <input type="date" id="studentDate" class="input-field">
+            </div>
+            
+            <div class="mt-8 border-t border-victorian pt-4">
+                <img src="image1.jpg" onerror="this.src='https://placehold.co/800x400/2F3E35/F5F1E7?text=Victorian+Garden+Landscape+(image1.jpg)'" class="w-full rounded shadow-md border border-[#8C7B65]" alt="Intro Garden">
+            </div>
+        </div>
+
+        <div id="page-1" class="page-section">
+            <h2 class="text-2xl font-bold mb-4 title-font border-b border-[#8C7B65] pb-2">Activity 1: Vocabulary Pronunciation</h2>
+            <img src="image1a.jpg" onerror="this.src='https://placehold.co/600x300/6B3029/F5F1E7?text=Vocabulary+(image1a.jpg)'" class="my-4 w-full h-auto rounded shadow" alt="Vocabulary">
+            <p class="mb-4">Look at the image and repeat each vocabulary word aloud. Assess your own performance honestly.</p>
+            <div class="bg-[#EFEBE0] p-4 rounded border border-victorian">
+                <label class="block font-bold mb-2">Self-Assessment Grade (1-10):</label>
+                <input type="number" id="act1-grade" min="1" max="10" class="input-field w-32" placeholder="e.g. 8">
+            </div>
+            <button id="btn-check-1" class="btn-check mt-4" onclick="checkAct1()">Save Assessment</button>
+            <p id="act1-feedback" class="mt-2 font-bold"></p>
+        </div>
+
+        <div id="page-2" class="page-section">
+            <h2 class="text-2xl font-bold mb-4 title-font border-b border-[#8C7B65] pb-2">Activity 2: Garden Tool Identification</h2>
+            <p class="mb-4">Identify the item in the image and type its correct spelling.</p>
+            
+            <div class="flex flex-col items-center bg-[#EFEBE0] p-4 rounded border border-victorian relative min-h-[300px]">
+                <div class="w-full flex justify-between mb-2">
+                    <span class="font-bold">Item <span id="act2-counter">1</span> of 16</span>
+                    <span class="font-bold text-[#6B3029]">Score: <span id="act2-score-display">0</span>/16</span>
+                </div>
+                
+                <img id="act2-image" src="" onerror="this.src='https://placehold.co/400x300/B89645/1a1a1a?text=Loading...'" class="max-w-full h-64 object-contain rounded shadow mb-4 bg-white p-2" alt="Tool Image">
+                
+                <div class="w-full max-w-md text-center">
+                    <input type="text" id="act2-input" class="input-field mb-2 text-center text-lg" placeholder="Type word here">
+                    <div class="flex gap-2 justify-center mt-2">
+                        <button id="act2-check-btn" class="btn-check bg-victorian-dark" onclick="checkAct2Word()">Check Spelling</button>
+                        <button id="act2-next-btn" class="btn-check bg-victorian-gold hidden" onclick="nextAct2Word()">Next Image</button>
+                    </div>
+                    <p id="act2-feedback" class="mt-2 font-bold h-6"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-3" class="page-section">
+            <h2 class="text-2xl font-bold mb-4 title-font border-b border-[#8C7B65] pb-2">Activity 3: Video Comprehension</h2>
+            <video controls class="w-full rounded shadow mb-6 border border-victorian bg-black">
+                <source src="video1.mp4" type="video/mp4">
+                Your browser does not support the video tag. (Please place video1.mp4 in the folder)
+            </video>
+            <p class="mb-4">Watch the video and complete the text by selecting the correct missing words.</p>
+            
+            <div id="act3-text-container" class="bg-[#EFEBE0] p-6 rounded border border-victorian leading-relaxed text-lg">
+                <!-- Javascript will populate this text with dropdowns -->
+            </div>
+            
+            <button id="btn-check-3" class="btn-check mt-6" onclick="checkAct3()">Check Answers</button>
+            <p id="act3-feedback" class="mt-2 font-bold text-xl"></p>
+        </div>
+
+        <div id="page-4" class="page-section">
+            <h2 class="text-2xl font-bold mb-4 title-font border-b border-[#8C7B65] pb-2">Activity 4: Listening & Reading Comprehension</h2>
+            <audio controls class="w-full mb-4">
+                <source src="audio1.mp3" type="audio/mpeg">
+                Your browser does not support the audio tag. (Please place audio1.mp3 in the folder)
+            </audio>
+            
+            <div class="bg-[#EFEBE0] p-4 rounded border border-victorian mb-6 h-64 overflow-y-auto font-mono text-sm">
+                <p><strong>James:</strong> Excuse me. Can we get our ball, please?</p>
+                <p><strong>Alice:</strong> Yes, of course.</p>
+                <p><strong>James:</strong> Oh, what a nice garden!</p>
+                <p><strong>Alice:</strong> Thank you. That’s a nice thing to say. Do you like gardening, then?</p>
+                <p><strong>James:</strong> Well, not really. I don’t know much about flowers and things. But my sister loves them, don’t you, Gill?</p>
+                <p><strong>Gill:</strong> That’s right. And your flowers really look wonderful. I love your roses.</p>
+                <p><strong>Alice:</strong> Thank you again. I do it all myself, you know. My husband helped me before, but he can’t walk very well now, so I have to do it all. It’s a lot of work. I get very, very tired.</p>
+                <p><strong>Gill:</strong> Well, we can help you – can’t we, James?</p>
+                <p><strong>James:</strong> We’re in the middle of a game and I’m winning! Maybe another day.</p>
+                <p><strong>Gill:</strong> We can finish our game later, James. What would you like us to do?</p>
+                <p><strong>Alice:</strong> What nice people you are! Well, perhaps you can help me move the table and chairs under that tree. They’re in the sun right now and it’s very hot. But first, I just need to make a phone call and a cup of tea. I’ll be back in a minute.</p>
+                <p><strong>James:</strong> No problem. We’re fine here. OK. Let’s move the table first. We can do that together. Then the chairs.</p>
+                <p><em>moments later ...</em></p>
+                <p><strong>Alice:</strong> Oh, that’s fantastic. Great job! Look, let me give you some money for some ice cream or chocolate. To say thank you.</p>
+                <p><strong>Gill:</strong> No, please. We’re happy to help. Come on, James. Bye!</p>
+                <p><strong>James:</strong> How nice! She wanted to give us some money!</p>
+                <p><strong>Gill:</strong> I know. And I feel so good now. I don’t want ice cream, or chocolate, either. Her smile was enough.</p>
+                <p><strong>James:</strong> That’s right. But let’s get some ice cream anyway!</p>
+            </div>
+
+            <div class="space-y-4" id="act4-questions">
+                <!-- Generated by JS -->
+            </div>
+            
+            <button id="btn-check-4" class="btn-check mt-6" onclick="checkAct4()">Check Answers</button>
+            <p id="act4-feedback" class="mt-2 font-bold text-xl"></p>
+        </div>
+
+        <div id="page-5" class="page-section">
+            <h2 class="text-2xl font-bold mb-4 title-font border-b border-[#8C7B65] pb-2">Activity 5: Phone Conversation</h2>
+            <img src="image1c.jpg" onerror="this.src='https://placehold.co/600x200/2F3E35/F5F1E7?text=Phone+Conversation+(image1c.jpg)'" class="my-4 w-full h-auto rounded shadow" alt="Conversation">
+            <p class="mb-4">Complete the conversation between Jose Pablo and Andrea. Select Andrea's responses.</p>
+            
+            <button class="bg-[#8C7B65] text-white px-3 py-1 rounded mb-4 text-sm hover:bg-[#6b5d4b]" onclick="toggleAct5Script()">Show/Hide Full Transcript</button>
+            
+            <div id="act5-full-script" class="hidden bg-white p-4 rounded border border-gray-300 mb-4 text-sm italic">
+                (Transcript preview hidden to avoid cheating. Complete the exercise below first!)
+            </div>
+
+            <div id="act5-convo-container" class="bg-[#EFEBE0] p-6 rounded border border-victorian space-y-4">
+                <!-- Generated by JS -->
+            </div>
+            
+            <button id="btn-check-5" class="btn-check mt-6" onclick="checkAct5()">Check Conversation</button>
+            <p id="act5-feedback" class="mt-2 font-bold text-xl"></p>
+        </div>
+
+        <div id="page-6" class="page-section">
+            <h2 class="text-2xl font-bold mb-4 title-font border-b border-[#8C7B65] pb-2">Activity 6: Scrambled Sentences</h2>
+            <p class="mb-4">Click the words in the correct order to form complex sentences about gardening. Click the speaker icon to hear the sentence.</p>
+            
+            <div id="act6-container" class="space-y-6">
+                <!-- Generated by JS -->
+            </div>
+            
+            <button id="btn-check-6" class="btn-check mt-6" onclick="checkAct6()">Check All Sentences</button>
+            <p id="act6-feedback" class="mt-2 font-bold text-xl"></p>
+        </div>
+
+        <div id="page-7" class="page-section">
+            <h2 class="text-2xl font-bold mb-4 title-font border-b border-[#8C7B65] pb-2">Activity 7: Sentence Writing</h2>
+            <p class="mb-4">Write a complete sentence based on the prompt. Remember capitalization, punctuation, and grammar.</p>
+            
+            <div id="act7-container" class="space-y-4">
+                <!-- Generated by JS -->
+            </div>
+            
+            <button id="btn-check-7" class="btn-check mt-6" onclick="checkAct7()">Check Writing</button>
+            <p id="act7-feedback" class="mt-2 font-bold text-xl"></p>
+        </div>
+
+        <div id="page-8" class="page-section">
+            <h2 class="text-3xl font-bold mb-6 title-font text-center text-[#2F3E35]">Final Results & Evaluation</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-4 rounded shadow border border-[#8C7B65]">
+                    <h3 class="text-xl font-bold mb-4 text-center">Score Breakdown</h3>
+                    <canvas id="resultsChart"></canvas>
+                </div>
+                
+                <div class="bg-white p-4 rounded shadow border border-[#8C7B65]">
+                    <h3 class="text-xl font-bold mb-4 text-center">Overall Grade</h3>
+                    <div class="flex items-center justify-center h-32">
+                        <span id="finalScoreDisplay" class="text-6xl font-bold text-[#6B3029]">0%</span>
+                    </div>
+                    <p id="finalFeedbackText" class="text-center mt-4 italic"></p>
+                </div>
+            </div>
+            
+            <div class="bg-[#EFEBE0] p-6 rounded shadow border border-victorian">
+                <h3 class="text-xl font-bold mb-4">Specific Recommendations (Based on your answers):</h3>
+                <ul id="recommendationsList" class="list-decimal pl-6 space-y-2">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-10 flex justify-between border-t-2 border-victorian pt-6">
+            <button id="btn-back" class="px-6 py-2 rounded bg-[#8C7B65] text-white font-bold hover:bg-[#6b5d4b] transition-colors shadow" onclick="navigate(-1)">&#8592; Go Back</button>
+            
+            <button id="btn-submit" class="px-8 py-2 rounded bg-victorian-red text-white font-bold hover:bg-[#52241e] transition-colors shadow hidden" onclick="submitAssessment()">Submit Assessment</button>
+            
+            <button id="btn-next" class="px-6 py-2 rounded bg-victorian-dark text-white font-bold hover:bg-[#1f2a24] transition-colors shadow" onclick="navigate(1)">Advance &#8594;</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 8; // 0 (Intro) + 7 (Activities) + 1 (Results)
+        const scores = {
+            act1: 0, act2: 0, act3: 0, act4: 0, act5: 0, act6: 0, act7: 0
+        };
+        const maxScores = {
+            act1: 10, act2: 16, act3: 0, act4: 5, act5: 7, act6: 12, act7: 10
+        };
+
+        function updateNavigation() {
+            // Hide/Show Pages
+            document.querySelectorAll('.page-section').forEach((page, index) => {
+                if (index === currentPage) {
+                    page.classList.add('active');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+
+            // Update Buttons
+            document.getElementById('btn-back').style.visibility = currentPage === 0 ? 'hidden' : 'visible';
+            
+            const btnNext = document.getElementById('btn-next');
+            const btnSubmit = document.getElementById('btn-submit');
+            
+            if (currentPage === totalPages) {
+                btnNext.style.display = 'none';
+                btnSubmit.style.display = 'none';
+            } else if (currentPage === totalPages - 1) { // Page 7 (last activity)
+                btnNext.style.display = 'none';
+                btnSubmit.style.display = 'block';
+            } else {
+                btnNext.style.display = 'block';
+                btnSubmit.style.display = 'none'; // Only show submit on last activity
+                // Allow submitting early: let's actually keep submit visible from act 1 onwards next to next button
+                if (currentPage > 0) {
+                    btnSubmit.style.display = 'inline-block';
+                }
+            }
+
+            // Update Progress Bar
+            const progressPct = (currentPage / totalPages) * 100;
+            document.getElementById('progressBar').style.width = progressPct + '%';
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigate(direction) {
+            currentPage += direction;
+            if (currentPage < 0) currentPage = 0;
+            if (currentPage > totalPages) currentPage = totalPages;
+            updateNavigation();
+        }
+
+        function checkAct1() {
+            const val = parseInt(document.getElementById('act1-grade').value);
+            if (isNaN(val) || val < 1 || val > 10) {
+                alert("Please enter a valid grade between 1 and 10.");
+                return;
+            }
+            scores.act1 = val;
+            document.getElementById('act1-grade').disabled = true;
+            document.getElementById('btn-check-1').disabled = true;
+            document.getElementById('act1-feedback').innerText = "Self-assessment recorded: " + val + "/10.";
+            document.getElementById('act1-feedback').className = "mt-2 font-bold text-[#2F3E35]";
+        }
+
+        const act2WordsList = [
+            "trowel", "watering can", "gloves", "potted plant", "potting soil", 
+            "pruning shears", "compost bin", "wheelbarrow", "seeds", "seedling", 
+            "garden fork", "trellis", "garden hose", "mulch", "sprayer", "raised bed"
+        ];
+        let currentAct2Index = 0;
+
+        function loadAct2Image() {
+            document.getElementById('act2-counter').innerText = currentAct2Index + 1;
+            document.getElementById('act2-image').src = `image${currentAct2Index + 2}.jpg`; 
+            // fallback for missing images
+            document.getElementById('act2-image').onerror = function() {
+                this.src = `https://placehold.co/400x300/B89645/1a1a1a?text=Image+${currentAct2Index+2}+(${act2WordsList[currentAct2Index]})`;
+            };
+            document.getElementById('act2-input').value = "";
+            document.getElementById('act2-input').disabled = false;
+            document.getElementById('act2-input').className = "input-field mb-2 text-center text-lg";
+            document.getElementById('act2-check-btn').style.display = "inline-block";
+            document.getElementById('act2-next-btn').classList.add("hidden");
+            document.getElementById('act2-feedback').innerText = "";
+        }
+
+        function checkAct2Word() {
+            const inputEl = document.getElementById('act2-input');
+            const userWord = inputEl.value.trim().toLowerCase();
+            const correctWord = act2WordsList[currentAct2Index];
+            
+            inputEl.disabled = true;
+            document.getElementById('act2-check-btn').style.display = "none";
+            
+            if (userWord === correctWord) {
+                scores.act2++;
+                inputEl.classList.add("correct");
+                document.getElementById('act2-feedback').innerText = "Correct!";
+                document.getElementById('act2-feedback').style.color = "green";
+            } else {
+                inputEl.classList.add("incorrect");
+                document.getElementById('act2-feedback').innerText = `Incorrect. Correct answer: ${correctWord}`;
+                document.getElementById('act2-feedback').style.color = "red";
+            }
+            
+            document.getElementById('act2-score-display').innerText = scores.act2;
+            
+            if (currentAct2Index < act2WordsList.length - 1) {
+                document.getElementById('act2-next-btn').classList.remove("hidden");
+            } else {
+                document.getElementById('act2-feedback').innerText += " (Activity Complete)";
+            }
+        }
+
+        function nextAct2Word() {
+            currentAct2Index++;
+            loadAct2Image();
+        }
+
+        const rawAct3Text = `Mom, Dad, there's my pumpkin. We missed you so much. Aww, lovely. Samantha, it's lovely to have you back from Spain to visit us. Thank you. I'm so glad to be back. Now we can finally spend some time together. About that, we're going on vacation. Seriously. And there's something I need you to do for me. All right. Dad, your garden is amazing. You have such a green thumb. Well, thank you very much, dear. I appreciate that because I'm gonna ask you to take care of the garden while your mother and I are away. Ooh, okay, but you're gonna have to teach me some things about gardening. That's easy, let's go. The first thing my dad taught me is that there's a difference between gardening and landscaping. Gardening has to do with the planting and maintenance of plants and flowers, but landscaping includes the whole aesthetic aspect and design of an outdoor space. So that can include the plants and flowers, also water features like fountains. and other decorations, as well as ground cover. Ground cover refers to either plants or stones or wood chips, something that covers a large area of ground that's not grass, but it's pretty to look at. Okay, Dad, so what are some of the tools I may need? You've got shears for pruning. Okay, great. You'll need either a hose or a watering can to water the plants, and for weeding, a trowel and a handbridge. Or with a spray bottle, we can spray herbicides. Can't I just use a sprinkler for watering? So the sprinkler is fine for the lawn, but the potted plants need something different. Here, let me show you. Well, the thing with potted plants is that the sun keeps the pot, which will dry out the roots quicker from underneath. So you need more intensive watering. We'll water directly onto the pot. And you'll notice that I've left some space between the top of the soil and the top of the pot. This is because we want to fill this pot up with about an inch of water. This will soak the roots. You're a thirsty little guy, aren't you? And what you're looking for is you see the water now coming out of the bottom of the pot. You want to water so the hole at the bottom, the water leaks out of that and allows excess water to drain through so you don't drown your plant in water. Got it. All right, now show me the hanging pot. And the hanging plant will dry out even quicker. It's suspended off the ground and the air is allowed to circulate around it and it'll definitely dry out the roots. So we want to give that the same treatment with the pot. And again, what we're looking for is water running through the bottom vent. That tells us that all the roots are getting moisture, getting wet, and being able to be watered. Cool. Sam, I am so glad you're home. I just want to tell you, I love your Brave English videos. You and Erica are adorable. No, you have to say that because you're my mom. No, it's true. Everyone should like and subscribe. Well, thanks, Mom. I have to get back to gardening. Do you want to come help? No, I'm good. I'm good. Okay. Mmm, these roses smell so good. Are you ready? Dad, you have to stop and take some time to smell the roses. Nope, you're right. Do you have your gardening gloves? Yes. Okay, so we're going to deadhead some roses, and here's how we do it. As the rose fades, petals fade, you want to snip the rose as it's fading to allow more room for new roses to come in. Plus, the rose bush will continue to produce more flowers because you're removing the seeds that the rose is trying to create. That's barbaric. No, it's not. By trimming the roses, you allow new roses to come in and you allow the rose as a whole to stay healthy and grow correctly. Oh, that's a hot tip. You're right, it is. Now, get to work. Okay. I just learned that not all flowers are the same. For example, some flowers are annuals, which means they only last for one season and need to be replanted for the next year. Then there's perennials, which will bloom year after year. Also, I thought that most flowers grew from seeds, but dad told me that he planted a lot of hours from bulbs. I should be taking notes. So what else would you like me to do in the garden? Do I need to use the wheelbarrow? Wheelbarrow, no. You don't need to move any dirt, any fertilizer, any compost or bark, nothing of that nature. What about the rakes? Do you see any leaves? No, the rake is for when these leaves fall, you rake them up to get rid of them. So I guess the leaf blower... No, not even close. Again, there are no leaves on the ground at this time of year, so we don't need leaf maintenance to clean the yard. So I guess I'm done. Not quite. There is one more task for you to perform. Oh, okay. What did you say? I said it's mowing time. That's right. Do you have any tips for mowing a lawn? Well, you want to leave the grass a little higher. You want to mow it so it stays a little higher. Those longer blades will shade the roots, need less water, less fertilizer, grass grows green. Okay, lawn mower. You and me. You know, she's a good kid and she tries hard. So why don't you take a moment and go to the Readinglish page at Patreon and become a patron. You don't have to donate much, just enough to keep them going. I'd say she's earning it. Well, Samantha, I think you have enough now to take care of the yard while your mother and I are away. Oh, definitely. I just have one more question. How will I be compensated for these services that I'm providing? Well, I won't be compensating you. You're going to have to speak with Frederick. Who's Frederick? Hi, Frederick. Anyways, thank you so much for watching. I hope you enjoyed the video. We would love to hear from you, so drop us a comment, especially with any questions about English. Have a beautiful day, and we'll see you outside!`;
+        
+        let act3Answers = [];
+
+        function setupAct3() {
+            const words = rawAct3Text.split(/\s+/);
+            let htmlStr = "";
+            let dropCount = 0;
+            
+            // Random distraction words
+            const distractors = ["flower", "sun", "water", "dirt", "grow", "leaves", "roots", "branch", "hoe", "spade"];
+
+            for (let i = 0; i < words.length; i++) {
+                let cleanWordMatch = words[i].match(/^([a-zA-Z']+)(.*)$/);
+                
+                // Replace approximately every 30th word (adjusting for sentence flow)
+                if ((i + 1) % 30 === 0 && cleanWordMatch) {
+                    let cleanWord = cleanWordMatch[1];
+                    let punctuation = cleanWordMatch[2] || "";
+                    
+                    act3Answers.push(cleanWord);
+                    
+                    let options = [cleanWord];
+                    while(options.length < 5) {
+                        let randDist = distractors[Math.floor(Math.random() * distractors.length)];
+                        if(!options.includes(randDist)) options.push(randDist);
+                    }
+                    options.sort(() => Math.random() - 0.5); // Shuffle
+                    
+                    let selectHtml = `<select class="act3-drop border border-[#8C7B65] bg-white rounded px-1 text-black font-bold mx-1" data-correct="${cleanWord}">`;
+                    selectHtml += `<option value="">---</option>`;
+                    options.forEach(opt => {
+                        selectHtml += `<option value="${opt}">${opt}</option>`;
+                    });
+                    selectHtml += `</select>${punctuation} `;
+                    
+                    htmlStr += selectHtml;
+                    dropCount++;
+                } else {
+                    htmlStr += words[i] + " ";
+                }
+            }
+            maxScores.act3 = dropCount;
+            document.getElementById('act3-text-container').innerHTML = htmlStr;
+        }
+
+        function checkAct3() {
+            const drops = document.querySelectorAll('.act3-drop');
+            let correct = 0;
+            drops.forEach(drop => {
+                drop.disabled = true;
+                if (drop.value === drop.getAttribute('data-correct')) {
+                    drop.classList.add('correct');
+                    correct++;
+                } else {
+                    drop.classList.add('incorrect');
+                    // Add correct answer next to it
+                    let span = document.createElement('span');
+                    span.className = "text-red-700 text-sm font-bold ml-1";
+                    span.innerText = `[${drop.getAttribute('data-correct')}]`;
+                    drop.parentNode.insertBefore(span, drop.nextSibling);
+                }
+            });
+            scores.act3 = correct;
+            document.getElementById('btn-check-3').disabled = true;
+            document.getElementById('act3-feedback').innerText = `Score: ${correct} / ${maxScores.act3}`;
+        }
+
+        const act4Questions = [
+            { q: "1. What does James say about Alice's garden?", ans: "Oh, what a nice garden!" },
+            { q: "2. Why doesn't Alice's husband help her?", ans: "He can't walk very well now." },
+            { q: "3. What does Alice ask them to do?", ans: "move the table and chairs under the tree" },
+            { q: "4. Why does Alice want to give them money?", ans: "To say thank you." },
+            { q: "5. Why does Gill say 'no' to Alice's money?", ans: "happy to help and her smile was enough" }
+        ];
+
+        function setupAct4() {
+            const container = document.getElementById('act4-questions');
+            act4Questions.forEach((q, index) => {
+                container.innerHTML += `
+                    <div>
+                        <label class="block font-bold mb-1">${q.q}</label>
+                        <input type="text" id="act4-q${index}" class="input-field" placeholder="Type answer...">
+                    </div>
+                `;
+            });
+        }
+
+        function checkAct4() {
+            let correct = 0;
+            act4Questions.forEach((q, index) => {
+                const input = document.getElementById(`act4-q${index}`);
+                const userVal = input.value.toLowerCase().replace(/[^\w\s]/gi, '');
+                const targetVal = q.ans.toLowerCase().replace(/[^\w\s]/gi, '');
+                
+                input.disabled = true;
+                
+                // Simple similarity check (if target words are present in user string)
+                let targetWords = targetVal.split(' ').filter(w=>w.length>3);
+                let matches = targetWords.filter(tw => userVal.includes(tw));
+                
+                if (matches.length >= Math.max(1, targetWords.length - 2)) {
+                    input.classList.add('correct');
+                    correct++;
+                } else {
+                    input.classList.add('incorrect');
+                    input.value = `${input.value} (Expected: ${q.ans})`;
+                }
+            });
+            scores.act4 = correct;
+            document.getElementById('btn-check-4').disabled = true;
+            document.getElementById('act4-feedback').innerText = `Score: ${correct} / 5`;
+        }
+
+        const act5Script = [
+            { jp: "Hello, is Andrea there?", a: "Speaking! Hi Jose Pablo, how are you?" },
+            { jp: "I'm good. Are we still working on the garden today?", a: "Yes, absolutely. I bought some new seeds." },
+            { jp: "Great, what kind of seeds did you get?", a: "I got tomatoes and some beautiful roses." },
+            { jp: "Nice! Do we need to bring the trowel?", a: "Yes, please bring it, and the watering can too." },
+            { jp: "Will do. What time should I come over?", a: "Let's meet at 10 AM in the backyard." },
+            { jp: "Sounds perfect. See you then!", a: "See you! Don't forget your gloves!" },
+            { jp: "I won't. Bye!", a: "Bye Jose Pablo!" }
+        ];
+
+        function setupAct5() {
+            const container = document.getElementById('act5-convo-container');
+            let andreaOptions = act5Script.map(line => line.a);
+            andreaOptions.sort(() => Math.random() - 0.5); // Shuffle
+
+            act5Script.forEach((line, index) => {
+                let html = `
+                    <div class="flex flex-col mb-2">
+                        <div class="font-bold text-[#2F3E35] mb-1">Jose Pablo: <span class="font-normal italic">${line.jp}</span></div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-[#6B3029]">Andrea:</span>
+                            <select class="act5-drop input-field flex-1" id="act5-drop-${index}" data-correct="${line.a}">
+                                <option value="">Select response...</option>
+                                ${andreaOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+
+            // Add event listeners to cross out used
+            document.querySelectorAll('.act5-drop').forEach(drop => {
+                drop.addEventListener('change', updateAct5Options);
+            });
+        }
+
+        function updateAct5Options() {
+            const allDrops = document.querySelectorAll('.act5-drop');
+            const usedValues = Array.from(allDrops).map(d => d.value).filter(v => v !== "");
+            
+            allDrops.forEach(drop => {
+                Array.from(drop.options).forEach(opt => {
+                    if (opt.value === "") return;
+                    if (usedValues.includes(opt.value) && drop.value !== opt.value) {
+                        opt.disabled = true;
+                        opt.text = "✖ " + opt.value; // visual cue
+                    } else {
+                        opt.disabled = false;
+                        opt.text = opt.value.replace("✖ ", "");
+                    }
+                });
+            });
+        }
+
+        function checkAct5() {
+            const drops = document.querySelectorAll('.act5-drop');
+            let correct = 0;
+            drops.forEach(drop => {
+                drop.disabled = true;
+                if (drop.value === drop.getAttribute('data-correct')) {
+                    drop.classList.add('correct');
+                    correct++;
+                } else {
+                    drop.classList.add('incorrect');
+                    let span = document.createElement('div');
+                    span.className = "text-red-700 text-sm font-bold mt-1";
+                    span.innerText = `Correct: ${drop.getAttribute('data-correct')}`;
+                    drop.parentNode.parentNode.appendChild(span);
+                }
+            });
+            scores.act5 = correct;
+            document.getElementById('btn-check-5').disabled = true;
+            document.getElementById('act5-feedback').innerText = `Score: ${correct} / 7`;
+        }
+
+        function toggleAct5Script() {
+            const scriptDiv = document.getElementById('act5-full-script');
+            if (scriptDiv.classList.contains('hidden')) {
+                scriptDiv.classList.remove('hidden');
+                scriptDiv.innerHTML = act5Script.map(l => `<p><b>JP:</b> ${l.jp}<br><b>A:</b> ${l.a}</p>`).join('<hr class="my-2">');
+            } else {
+                scriptDiv.classList.add('hidden');
+            }
+        }
+
+        const act6Sentences = [
+            "I plant the small seeds in the rich dirt.",
+            "The bright sun makes the green plants grow tall.",
+            "We water the red roses every single morning.",
+            "My father uses a wheelbarrow for the heavy soil.",
+            "The yellow bees fly around the blooming flowers.",
+            "She uses thick gardening gloves to protect her hands.",
+            "A large oak tree gives cool shade in summer.",
+            "They put the kitchen compost in the wooden bin.",
+            "The long green hose is coiled next to the house.",
+            "I cut the dead branches with my sharp pruning shears.",
+            "The metal watering can is full of cold water.",
+            "We have a beautiful flowering garden in the backyard."
+        ];
+        
+        let act6UserAnswers = new Array(12).fill("");
+
+        function setupAct6() {
+            const container = document.getElementById('act6-container');
+            act6Sentences.forEach((sentence, index) => {
+                let words = sentence.split(" ");
+                let shuffled = [...words].sort(() => Math.random() - 0.5);
+                
+                let html = `
+                    <div class="p-3 bg-white rounded shadow border border-[#8C7B65]" id="act6-box-${index}">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold">Sentence ${index + 1}</span>
+                            <button onclick="speakAct6('${sentence}')" class="text-xl bg-gray-200 p-1 rounded hover:bg-gray-300">🔊</button>
+                        </div>
+                        <div class="mb-2 min-h-[40px] p-2 bg-[#EFEBE0] border border-dashed border-gray-400 rounded flex flex-wrap gap-1" id="act6-target-${index}">
+                            <!-- Target drop area -->
+                        </div>
+                        <div class="flex flex-wrap" id="act6-source-${index}">
+                            ${shuffled.map((w, wIdx) => `<span class="word-chip" onclick="moveWord6(this, ${index})">${w}</span>`).join('')}
+                        </div>
+                        <input type="hidden" id="act6-ans-${index}" data-correct="${sentence}">
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        function moveWord6(chip, index) {
+            if (chip.classList.contains('used')) return;
+            
+            const target = document.getElementById(`act6-target-${index}`);
+            let newChip = chip.cloneNode(true);
+            newChip.onclick = function() { returnWord6(this, chip); };
+            target.appendChild(newChip);
+            
+            chip.classList.add('used');
+            updateAct6HiddenInput(index);
+        }
+
+        function returnWord6(targetChip, sourceChip) {
+            sourceChip.classList.remove('used');
+            targetChip.remove();
+            // Need to find index from parent id string
+            const index = targetChip.parentNode.id.replace('act6-target-', '');
+            updateAct6HiddenInput(index);
+        }
+
+        function updateAct6HiddenInput(index) {
+            const target = document.getElementById(`act6-target-${index}`);
+            const words = Array.from(target.children).map(c => c.innerText).join(" ");
+            document.getElementById(`act6-ans-${index}`).value = words;
+        }
+
+        function speakAct6(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Text-to-speech not supported in this browser.");
+            }
+        }
+
+        function checkAct6() {
+            let correct = 0;
+            act6Sentences.forEach((sentence, index) => {
+                const userAns = document.getElementById(`act6-ans-${index}`).value.trim();
+                const box = document.getElementById(`act6-box-${index}`);
+                
+                // Disable chips
+                box.querySelectorAll('.word-chip').forEach(c => c.style.pointerEvents = 'none');
+                
+                if (userAns === sentence) {
+                    box.classList.add('bg-green-100');
+                    correct++;
+                } else {
+                    box.classList.add('bg-red-100');
+                    let p = document.createElement('p');
+                    p.className = "text-red-700 font-bold mt-2 text-sm";
+                    p.innerText = `Correct: ${sentence}`;
+                    box.appendChild(p);
+                }
+            });
+            scores.act6 = correct;
+            document.getElementById('btn-check-6').disabled = true;
+            document.getElementById('act6-feedback').innerText = `Score: ${correct} / 12`;
+        }
+
+        const act7Prompts = [
+            "Write a sentence about a rose.", "Write a sentence about watering plants.",
+            "Write a sentence about a wheelbarrow.", "Write a sentence about seeds.",
+            "Write a sentence about gloves.", "Write a sentence about a tree.",
+            "Write a sentence about the sun.", "Write a sentence about gardening tools.",
+            "Write a sentence about pulling weeds.", "Write a sentence about enjoying the garden."
+        ];
+
+        function setupAct7() {
+            const container = document.getElementById('act7-container');
+            act7Prompts.forEach((prompt, index) => {
+                container.innerHTML += `
+                    <div>
+                        <label class="block font-bold mb-1">${index+1}. ${prompt}</label>
+                        <textarea id="act7-q${index}" class="input-field h-16" placeholder="Type your complete sentence..."></textarea>
+                    </div>
+                `;
+            });
+        }
+
+        function checkAct7() {
+            let correct = 0;
+            act7Prompts.forEach((prompt, index) => {
+                const input = document.getElementById(`act7-q${index}`);
+                const text = input.value.trim();
+                
+                input.disabled = true;
+                
+                // Basic heuristics: starts with capital, ends with punctuation, > 3 words
+                let isCapital = text.charAt(0) === text.charAt(0).toUpperCase() && text.charAt(0).match(/[A-Z]/);
+                let isPunctuated = text.match(/[.!?]$/);
+                let isLongEnough = text.split(" ").length >= 4;
+                
+                if (isCapital && isPunctuated && isLongEnough) {
+                    input.classList.add('correct');
+                    correct++;
+                } else {
+                    input.classList.add('incorrect');
+                    input.value += "\n\n[Check: Needs capital letter, ending punctuation, and at least 4 words.]";
+                }
+            });
+            scores.act7 = correct;
+            document.getElementById('btn-check-7').disabled = true;
+            document.getElementById('act7-feedback').innerText = `Score: ${correct} / 10`;
+        }
+
+        let chartInstance = null;
+
+        function submitAssessment() {
+            // Force checking of unfinished activities to finalize scores
+            if(!document.getElementById('btn-check-1').disabled) checkAct1();
+            if(document.getElementById('act2-check-btn').style.display !== "none") checkAct2Word(); // Just checks current if open
+            if(!document.getElementById('btn-check-3').disabled) checkAct3();
+            if(!document.getElementById('btn-check-4').disabled) checkAct4();
+            if(!document.getElementById('btn-check-5').disabled) checkAct5();
+            if(!document.getElementById('btn-check-6').disabled) checkAct6();
+            if(!document.getElementById('btn-check-7').disabled) checkAct7();
+
+            navigate(1); // Move to results page
+
+            // Calculate Totals
+            let totalScore = 0;
+            let totalMax = 0;
+            let percentages = [];
+
+            for (let i = 1; i <= 7; i++) {
+                totalScore += scores[`act${i}`];
+                totalMax += maxScores[`act${i}`];
+                let pct = maxScores[`act${i}`] > 0 ? (scores[`act${i}`] / maxScores[`act${i}`]) * 100 : 0;
+                percentages.push(pct);
+            }
+
+            const finalPct = Math.round((totalScore / totalMax) * 100) || 0;
+            document.getElementById('finalScoreDisplay').innerText = `${finalPct}%`;
+            
+            let feedbackText = "";
+            if (finalPct >= 90) feedbackText = "Outstanding work! A true master of the garden.";
+            else if (finalPct >= 70) feedbackText = "Good effort! Your garden is blooming nicely.";
+            else feedbackText = "Keep tending to your studies; your language skills need more watering.";
+            document.getElementById('finalFeedbackText').innerText = feedbackText;
+
+            // Generate 8 Recommendations based on lowest scores
+            generateRecommendations(percentages);
+
+            // Render Chart
+            renderChart(percentages);
+        }
+
+        function generateRecommendations(percentages) {
+            const list = document.getElementById('recommendationsList');
+            list.innerHTML = "";
+            
+            const standardRecs = [
+                "Practice speaking vocabulary words aloud daily focusing on clear pronunciation.",
+                "Review visual flashcards of common gardening tools to reinforce memory.",
+                "Listen to English audio and practice filling in missing context words.",
+                "Read short dialogues and summarize the main points to improve comprehension.",
+                "Roleplay common scenarios, like phone calls, to build conversational fluency.",
+                "Review the structure of complex sentences, focusing on subject-verb agreement.",
+                "Practice writing daily journal entries focusing on correct punctuation and capitalization.",
+                "Expand your general vocabulary by reading articles about nature and landscaping."
+            ];
+
+            // If a specific activity scored low (< 70), push a specific warning
+            let dynamicRecs = [];
+            if (percentages[0] < 70) dynamicRecs.push("Activity 1 indicates a need for more confidence in oral pronunciation. " + standardRecs[0]);
+            if (percentages[1] < 70) dynamicRecs.push("Activity 2 shows spelling gaps. " + standardRecs[1]);
+            if (percentages[2] < 70) dynamicRecs.push("Activity 3 suggests listening for details needs work. " + standardRecs[2]);
+            if (percentages[3] < 70) dynamicRecs.push("Activity 4 highlights a need for better reading comprehension. " + standardRecs[3]);
+            if (percentages[4] < 70) dynamicRecs.push("Activity 5 shows conversation flow can be improved. " + standardRecs[4]);
+            if (percentages[5] < 70) dynamicRecs.push("Activity 6 indicates sentence structure confusion. " + standardRecs[5]);
+            if (percentages[6] < 70) dynamicRecs.push("Activity 7 reveals grammar and punctuation errors in writing. " + standardRecs[6]);
+
+            // Fill the rest up to 8 with standard recs
+            let finalRecs = [...dynamicRecs];
+            let i = 0;
+            while (finalRecs.length < 8 && i < standardRecs.length) {
+                if (!finalRecs.some(r => r.includes(standardRecs[i]))) {
+                    finalRecs.push(standardRecs[i]);
+                }
+                i++;
+            }
+
+            finalRecs.slice(0, 8).forEach(rec => {
+                let li = document.createElement('li');
+                li.innerText = rec;
+                list.appendChild(li);
+            });
+        }
+
+        function renderChart(percentages) {
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            
+            if (chartInstance) chartInstance.destroy();
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Act 1', 'Act 2', 'Act 3', 'Act 4', 'Act 5', 'Act 6', 'Act 7'],
+                    datasets: [{
+                        label: 'Score Percentage (%)',
+                        data: percentages,
+                        backgroundColor: [
+                            '#6B3029', '#2F3E35', '#B89645', '#4A5D23', 
+                            '#8C7B65', '#5E2C2C', '#1f2a24'
+                        ],
+                        borderColor: '#2b2621',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: { y: { beginAtZero: true, max: 100 } }
+                }
+            });
+        }
+
+        window.onload = () => {
+            document.getElementById('studentDate').valueAsDate = new Date();
+            loadAct2Image();
+            setupAct3();
+            setupAct4();
+            setupAct5();
+            setupAct6();
+            setupAct7();
+            updateNavigation();
+        };
+
+    </script>
+</body>
+</html>
